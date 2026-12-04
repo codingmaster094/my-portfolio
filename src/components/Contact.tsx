@@ -8,7 +8,7 @@ import {
   MapPin,
   Copy,
   Check,
-  Send,
+  Send,  
   Loader2,
   CheckCircle2,
   AlertCircle,
