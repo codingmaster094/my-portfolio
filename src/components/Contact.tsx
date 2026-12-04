@@ -163,7 +163,7 @@ export default function Contact() {
             "radial-gradient(circle at center, rgba(99, 102, 241, 0.35), rgba(16, 185, 129, 0.12), transparent 70%)",
         }}
       />
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-10">
         {/* Section Header */}
         <motion.div
           initial={{ opacity: 0, y: 18 }}
@@ -172,20 +172,16 @@ export default function Contact() {
           transition={{ duration: 0.45 }}
           className="mb-12"
         >
-          <span className="font-mono text-xs font-medium uppercase tracking-widest text-[#6366F1]">
-            05 / Get In Touch
+          <span className="font-mono text-xs font-medium tracking-wider text-[#6366F1]">
+            {"// contact"}
           </span>
-          <h2 className="mt-2 font-heading text-3xl font-bold tracking-tight text-[#FAFAFA] sm:text-4xl">
-            Let&apos;s Build Something Exceptional
+          <h2 className="mt-3 font-heading text-3xl font-bold tracking-tight text-[#FAFAFA] sm:text-5xl">
+            Let&apos;s build something together.
           </h2>
           <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#A1A1AA]">
             Open to Full Stack Developer, Next.js, and Shopify engineering roles
-            or high-impact freelance engagements. Submissions are persisted
-            directly to MongoDB Atlas via{" "}
-            <code className="font-mono text-xs text-[#10B981]">
-              POST /api/contact
-            </code>
-            .
+            or freelance engagements. Messages are saved to MongoDB Atlas and
+            dispatched straight to my inbox.
           </p>
         </motion.div>
 

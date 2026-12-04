@@ -1,53 +1,49 @@
 "use client";
 
-import { useRef, type MouseEvent } from "react";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
 import {
   motion,
+  AnimatePresence,
   useMotionValue,
   useSpring,
   useMotionTemplate,
 } from "framer-motion";
 import {
   ArrowRight,
-  Mail,
-  Terminal,
-  Layers,
-  Sparkles,
+  GitBranch,
   Code2,
-  Cpu,
-  Zap,
-  CheckCircle2,
+  ExternalLink,
+  Terminal,
+  Check,
+  Sparkles,
 } from "lucide-react";
-import { PROFILE_DATA } from "@/lib/portfolio-data";
-
-const statIcons = [Code2, Layers, Sparkles];
-
-const MARQUEE_STACK = [
-  "React.js",
-  "Next.js App Router",
-  "TypeScript",
-  "Node.js",
-  "MongoDB Atlas",
-  "Shopify Liquid",
-  "Metafields & Metaobjects",
-  "JSON-LD SEO",
-  "Cursor AI",
-  "Antigravity",
-  "Claude",
-];
+import { HERO_TIMELINE_NODES, PROFILE_DATA } from "@/lib/portfolio-data";
 
 const HERO_WORDS = PROFILE_DATA.name.split(" ");
 
 export default function Hero() {
   const sectionRef = useRef<HTMLElement>(null);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const [showCodeOverlay, setShowCodeOverlay] = useState(false);
 
-  // Interactive cursor spotlight tracking (Linear / Vercel style)
-  const mouseX = useMotionValue(500);
+  const activeNode = HERO_TIMELINE_NODES[activeIndex];
+
+  // Auto-cycle hero monitor screen & git timeline nodes
+  useEffect(() => {
+    if (paused) return;
+    const timer = setInterval(() => {
+      setActiveIndex((prev) => (prev + 1) % HERO_TIMELINE_NODES.length);
+    }, 4500);
+    return () => clearInterval(timer);
+  }, [paused]);
+
+  // Interactive cursor spotlight
+  const mouseX = useMotionValue(540);
   const mouseY = useMotionValue(260);
-  const smoothX = useSpring(mouseX, { stiffness: 160, damping: 24 });
-  const smoothY = useSpring(mouseY, { stiffness: 160, damping: 24 });
-
-  const spotlightBg = useMotionTemplate`radial-gradient(520px circle at ${smoothX}px ${smoothY}px, rgba(99, 102, 241, 0.16), rgba(16, 185, 129, 0.05) 45%, transparent 75%)`;
+  const smoothX = useSpring(mouseX, { stiffness: 150, damping: 24 });
+  const smoothY = useSpring(mouseY, { stiffness: 150, damping: 24 });
+  const spotlightBg = useMotionTemplate`radial-gradient(560px circle at ${smoothX}px ${smoothY}px, rgba(99, 102, 241, 0.16), rgba(16, 185, 129, 0.05) 45%, transparent 75%)`;
 
   const handleMouseMove = (e: MouseEvent<HTMLElement>) => {
     const rect = sectionRef.current?.getBoundingClientRect();
@@ -56,96 +52,60 @@ export default function Hero() {
     mouseY.set(e.clientY - rect.top);
   };
 
+  const progressPercent =
+    (activeIndex / (HERO_TIMELINE_NODES.length - 1)) * 100;
+
   return (
     <section
-      id="about"
+      id="top"
       ref={sectionRef}
       onMouseMove={handleMouseMove}
-      className="relative overflow-hidden border-b border-white/8 pt-14 pb-16 sm:pt-20 sm:pb-24"
+      className="relative min-h-[calc(100vh-80px)] overflow-hidden border-b border-white/8 pt-10 pb-14 sm:pt-14 sm:pb-16"
     >
       {/* Interactive Cursor Spotlight */}
       <motion.div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 transition-opacity duration-500"
+        className="pointer-events-none absolute inset-0 -z-10"
         style={{ background: spotlightBg }}
       />
 
-      {/* Ambient Breathing Aurora Orbs */}
-      <motion.div
-        aria-hidden="true"
-        animate={{
-          scale: [1, 1.08, 1],
-          opacity: [0.28, 0.4, 0.28],
-        }}
-        transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
-        className="pointer-events-none absolute top-[-180px] left-1/2 -z-10 h-[520px] w-[920px] -translate-x-1/2 rounded-full blur-[120px]"
-        style={{
-          background:
-            "radial-gradient(circle at center, rgba(99, 102, 241, 0.45) 0%, rgba(16, 185, 129, 0.15) 45%, transparent 72%)",
-        }}
-      />
-
-      {/* Tech Grid + Animated Traveling Light Beams */}
+      {/* Dynamic Screen-Spill Glow synced to active timeline node */}
       <div
         aria-hidden="true"
-        className="bg-tech-grid pointer-events-none absolute inset-0 -z-20 opacity-65 [mask-image:radial-gradient(ellipse_at_center,black_45%,transparent_82%)]"
-      />
-      <motion.div
-        aria-hidden="true"
-        initial={{ x: "-20%", opacity: 0 }}
-        animate={{ x: "120%", opacity: [0, 0.7, 0] }}
-        transition={{
-          duration: 5.5,
-          repeat: Infinity,
-          repeatDelay: 2.5,
-          ease: "easeInOut",
+        className="pointer-events-none absolute top-1/3 left-1/2 -z-10 h-[520px] w-[960px] -translate-x-1/2 rounded-full opacity-35 blur-[130px] transition-colors duration-1000"
+        style={{
+          background: `radial-gradient(circle at center, ${activeNode.accent}55 0%, rgba(16,185,129,0.12) 48%, transparent 72%)`,
         }}
-        className="pointer-events-none absolute top-[144px] left-0 -z-10 h-px w-56 bg-gradient-to-r from-transparent via-[#6366F1] to-transparent"
-      />
-      <motion.div
-        aria-hidden="true"
-        initial={{ x: "120%", opacity: 0 }}
-        animate={{ x: "-20%", opacity: [0, 0.6, 0] }}
-        transition={{
-          duration: 6.5,
-          delay: 1.5,
-          repeat: Infinity,
-          repeatDelay: 3,
-          ease: "easeInOut",
-        }}
-        className="pointer-events-none absolute bottom-[140px] left-0 -z-10 h-px w-64 bg-gradient-to-r from-transparent via-[#10B981] to-transparent"
       />
 
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
-          {/* Left Column: Main Intro & CTAs */}
+      <div
+        aria-hidden="true"
+        className="bg-tech-grid pointer-events-none absolute inset-0 -z-20 opacity-60 [mask-image:radial-gradient(ellipse_at_center,black_40%,transparent_82%)]"
+      />
+
+      <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-10">
+        {/* Top Editorial Row (Matches Reference Split Hero) */}
+        <div className="grid grid-cols-1 items-end gap-8 lg:grid-cols-12">
+          {/* Left 7 Cols: Eyebrow + Kinetic Name + Outlined Display Line */}
           <div className="lg:col-span-7">
-            {/* Status Badge */}
-            <motion.div
-              initial={{ opacity: 0, y: 12, filter: "blur(6px)" }}
-              animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-              transition={{ duration: 0.5 }}
-              className="mb-6 inline-flex items-center gap-2.5 rounded-full border border-[#10B981]/25 bg-[#10B981]/10 px-3.5 py-1.5 backdrop-blur-md"
+            <motion.p
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45 }}
+              className="mb-4 font-mono text-xs font-medium tracking-wide text-[#A1A1AA] sm:text-sm"
             >
-              <span className="relative flex h-2.5 w-2.5">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#10B981] opacity-75" />
-                <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#10B981]" />
-              </span>
-              <span className="font-mono text-xs font-medium text-[#10B981]">
-                {PROFILE_DATA.statusBadge}
-              </span>
-            </motion.div>
+              {PROFILE_DATA.heroEyebrow}
+            </motion.p>
 
-            {/* Kinetic Per-Letter Name Animation + Signature Beam */}
-            <div className="relative inline-block">
-              <h1
-                aria-label={PROFILE_DATA.name}
-                className="font-heading text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl"
-              >
+            {/* Kinetic Per-Letter Animated Name */}
+            <h1
+              aria-label={`${PROFILE_DATA.name} — Full Stack & Shopify`}
+              className="font-heading text-4xl font-bold tracking-tight sm:text-6xl lg:text-[64px] lg:leading-[1.05]"
+            >
+              <span className="block">
                 {HERO_WORDS.map((word, wordIdx) => {
                   const isLast = wordIdx === HERO_WORDS.length - 1;
                   const charOffset = HERO_WORDS.slice(0, wordIdx).join(" ").length;
-
                   return (
                     <span
                       key={`${word}-${wordIdx}`}
@@ -160,8 +120,8 @@ export default function Hero() {
                             initial={{
                               opacity: 0,
                               y: 26,
-                              rotateX: 50,
-                              filter: "blur(10px)",
+                              rotateX: 45,
+                              filter: "blur(8px)",
                             }}
                             animate={{
                               opacity: 1,
@@ -174,19 +134,19 @@ export default function Hero() {
                               scale: 1.14,
                               transition: {
                                 type: "spring",
-                                stiffness: 460,
+                                stiffness: 450,
                                 damping: 16,
                               },
                             }}
                             transition={{
-                              duration: 0.5,
-                              delay: 0.06 + globalIdx * 0.032,
+                              duration: 0.48,
+                              delay: 0.08 + globalIdx * 0.028,
                               ease: [0.22, 1, 0.36, 1],
                             }}
                             className={`inline-block cursor-default select-none ${
                               isLast
-                                ? "animate-text-shimmer bg-gradient-to-r from-[#818CF8] via-[#FAFAFA] to-[#10B981] bg-clip-text text-transparent drop-shadow-[0_0_24px_rgba(99,102,241,0.35)]"
-                                : "animate-text-shimmer bg-gradient-to-r from-[#FAFAFA] via-[#C7D2FE] to-[#FAFAFA] bg-clip-text text-transparent drop-shadow-[0_0_18px_rgba(255,255,255,0.12)]"
+                                ? "animate-text-shimmer bg-gradient-to-r from-[#818CF8] via-[#FAFAFA] to-[#10B981] bg-clip-text text-transparent"
+                                : "animate-text-shimmer bg-gradient-to-r from-[#FAFAFA] via-[#C7D2FE] to-[#FAFAFA] bg-clip-text text-transparent"
                             }`}
                           >
                             {char}
@@ -196,246 +156,274 @@ export default function Hero() {
                     </span>
                   );
                 })}
-              </h1>
+              </span>
 
-              {/* Animated Glowing Signature Underline */}
-              <div className="relative mt-2.5 h-[3px] w-full max-w-[340px] overflow-hidden rounded-full bg-white/8">
-                <motion.div
-                  initial={{ scaleX: 0, opacity: 0 }}
-                  animate={{ scaleX: 1, opacity: 1 }}
-                  transition={{
-                    duration: 0.85,
-                    delay: 0.45,
-                    ease: [0.22, 1, 0.36, 1],
-                  }}
-                  style={{ originX: 0 }}
-                  className="h-full w-full bg-gradient-to-r from-[#6366F1] via-[#818CF8] to-[#10B981]"
-                />
-                <motion.div
-                  aria-hidden="true"
-                  animate={{ x: ["-40%", "140%"] }}
-                  transition={{
-                    duration: 2.8,
-                    repeat: Infinity,
-                    repeatDelay: 1.2,
-                    ease: "easeInOut",
-                  }}
-                  className="absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-transparent via-white/85 to-transparent"
-                />
-              </div>
-            </div>
-
-            {/* Sub-headline */}
-            <motion.p
-              initial={{ opacity: 0, y: 14, filter: "blur(6px)" }}
-              animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-              transition={{ duration: 0.5, delay: 0.34 }}
-              className="mt-4 font-mono text-sm font-medium tracking-wide text-[#6366F1] sm:text-base"
-            >
-              {PROFILE_DATA.role}
-            </motion.p>
-
-            {/* Bio */}
-            <motion.p
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.42 }}
-              className="mt-5 max-w-2xl text-base leading-relaxed text-[#A1A1AA] sm:text-lg"
-            >
-              {PROFILE_DATA.bio}
-            </motion.p>
-
-            {/* Action Buttons with Sweeping Shimmer CTA */}
-            <motion.div
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.5 }}
-              className="mt-8 flex flex-wrap items-center gap-4"
-            >
-              <motion.a
-                href="#projects"
-                whileHover={{ scale: 1.02, y: -1 }}
-                whileTap={{ scale: 0.98 }}
-                className="group relative inline-flex items-center gap-2 overflow-hidden rounded-xl bg-[#6366F1] px-6 py-3 text-sm font-semibold text-white shadow-[0_0_28px_-6px_rgba(99,102,241,0.85)] transition-shadow hover:shadow-[0_0_36px_-2px_rgba(99,102,241,0.95)]"
+              {/* Outlined Display Sub-line (Matches Reference "-webkit-text-stroke" style) */}
+              <motion.span
+                initial={{ opacity: 0, y: 18 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.55, delay: 0.36 }}
+                className="text-stroke-accent mt-1 block tracking-tight"
               >
-                {/* Light sheen sweep */}
-                <span
-                  aria-hidden="true"
-                  className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/25 to-transparent transition-transform duration-700 group-hover:translate-x-full"
-                />
-                <span className="relative z-10">View Projects</span>
-                <ArrowRight className="relative z-10 h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-              </motion.a>
+                Full Stack &amp; Shopify.
+              </motion.span>
+            </h1>
+          </div>
 
+          {/* Right 5 Cols: Lead Copy + Dual Reference CTAs */}
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.3 }}
+            className="lg:col-span-5 lg:pb-2"
+          >
+            <p className="text-base leading-relaxed text-[#A1A1AA] sm:text-lg">
+              {PROFILE_DATA.bio}
+            </p>
+            <div className="mt-6 flex flex-wrap items-center gap-3.5">
               <motion.a
                 href="#contact"
                 whileHover={{ scale: 1.02, y: -1 }}
                 whileTap={{ scale: 0.98 }}
-                className="inline-flex items-center gap-2 rounded-xl border border-white/12 bg-[#111114]/90 px-6 py-3 text-sm font-semibold text-[#FAFAFA] transition-colors hover:border-white/25 hover:bg-white/5"
+                className="group relative inline-flex items-center gap-2 overflow-hidden rounded-full bg-[#6366F1] px-6 py-3 text-sm font-semibold text-white shadow-[0_0_28px_-6px_rgba(99,102,241,0.9)] transition-shadow hover:shadow-[0_0_36px_-2px_rgba(99,102,241,1)]"
               >
-                <Mail className="h-4 w-4 text-[#A1A1AA]" />
-                <span>Contact Me</span>
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/25 to-transparent transition-transform duration-700 group-hover:translate-x-full"
+                />
+                <span className="relative z-10">Start a project</span>
+                <ArrowRight className="relative z-10 h-4 w-4 transition-transform group-hover:translate-x-0.5" />
               </motion.a>
-            </motion.div>
-          </div>
-
-          {/* Right Column: Floating Border-Beam Live Stack Terminal Card */}
-          <motion.div
-            initial={{ opacity: 0, y: 24, scale: 0.96 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            transition={{ duration: 0.65, delay: 0.28, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-5"
-          >
-            <motion.div
-              animate={{ y: [0, -6, 0] }}
-              transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-              className="relative overflow-hidden rounded-2xl p-[1px]"
-            >
-              {/* Rotating Conic Border Beam */}
-              <motion.div
-                aria-hidden="true"
-                animate={{ rotate: 360 }}
-                transition={{ duration: 8, repeat: Infinity, ease: "linear" }}
-                className="pointer-events-none absolute -inset-[60%] -z-10"
-                style={{
-                  background:
-                    "conic-gradient(from 0deg, transparent 0deg 260deg, #6366F1 310deg, #10B981 350deg, transparent 360deg)",
-                }}
-              />
-
-              <div className="relative rounded-[15px] border border-white/8 bg-[#0C0C0F]/95 p-5 shadow-2xl backdrop-blur-xl sm:p-6">
-                {/* Terminal Window Top Bar */}
-                <div className="flex items-center justify-between border-b border-white/8 pb-3.5">
-                  <div className="flex items-center gap-2">
-                    <span className="h-2.5 w-2.5 rounded-full bg-rose-500/80" />
-                    <span className="h-2.5 w-2.5 rounded-full bg-amber-400/80" />
-                    <span className="h-2.5 w-2.5 rounded-full bg-[#10B981]/90" />
-                  </div>
-                  <div className="inline-flex items-center gap-1.5 font-mono text-[11px] text-[#A1A1AA]">
-                    <Terminal className="h-3 w-3 text-[#6366F1]" />
-                    <span>dipak.config.ts</span>
-                  </div>
-                </div>
-
-                {/* Live Config Code Block */}
-                <div className="mt-4 space-y-2 font-mono text-xs leading-relaxed">
-                  <p className="text-[#A1A1AA]">
-                    <span className="text-[#6366F1]">export const</span>{" "}
-                    <span className="text-[#FAFAFA]">engineer</span> = {"{"}
-                  </p>
-                  <p className="pl-4">
-                    <span className="text-[#A1A1AA]">experience:</span>{" "}
-                    <span className="text-[#10B981]">&quot;4+ Years&quot;</span>,
-                  </p>
-                  <p className="pl-4">
-                    <span className="text-[#A1A1AA]">core:</span>{" "}
-                    <span className="text-[#FAFAFA]">
-                      [&quot;Next.js&quot;, &quot;React&quot;, &quot;Node.js&quot;]
-                    </span>
-                    ,
-                  </p>
-                  <p className="pl-4">
-                    <span className="text-[#A1A1AA]">commerce:</span>{" "}
-                    <span className="text-[#10B981]">
-                      [&quot;Shopify Liquid&quot;, &quot;Metaobjects&quot;]
-                    </span>
-                    ,
-                  </p>
-                  <p className="pl-4">
-                    <span className="text-[#A1A1AA]">aiStack:</span>{" "}
-                    <span className="text-[#818CF8]">
-                      [&quot;Cursor&quot;, &quot;Antigravity&quot;, &quot;Claude&quot;]
-                    </span>
-                    ,
-                  </p>
-                  <p className="pl-4">
-                    <span className="text-[#A1A1AA]">location:</span>{" "}
-                    <span className="text-[#FAFAFA]">
-                      &quot;Surat, India&quot;
-                    </span>
-                  </p>
-                  <p className="text-[#A1A1AA]">{"};"}</p>
-                </div>
-
-                {/* Animated Status Footer inside Card */}
-                <div className="mt-5 grid grid-cols-2 gap-2.5 border-t border-white/8 pt-4">
-                  <div className="flex items-center gap-2 rounded-xl border border-white/8 bg-[#111114] px-3 py-2">
-                    <Cpu className="h-3.5 w-3.5 text-[#6366F1]" />
-                    <span className="font-mono text-[11px] text-[#FAFAFA]">
-                      AI-Accelerated
-                    </span>
-                  </div>
-                  <div className="flex items-center gap-2 rounded-xl border border-white/8 bg-[#111114] px-3 py-2">
-                    <Zap className="h-3.5 w-3.5 text-[#10B981]" />
-                    <span className="font-mono text-[11px] text-[#FAFAFA]">
-                      99+ Perf Focus
-                    </span>
-                  </div>
-                </div>
-              </div>
-            </motion.div>
+              <motion.a
+                href="#work"
+                whileHover={{ scale: 1.02, y: -1 }}
+                whileTap={{ scale: 0.98 }}
+                className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#111114]/90 px-6 py-3 text-sm font-semibold text-[#FAFAFA] transition-colors hover:border-white/30 hover:bg-white/5"
+              >
+                <span>See the work</span>
+              </motion.a>
+            </div>
           </motion.div>
         </div>
 
-        {/* Quick Stats Row (3 Glass Cards with Staggered Spring Reveal) */}
-        <div className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-3">
-          {PROFILE_DATA.quickStats.map((stat, index) => {
-            const Icon = statIcons[index] ?? Code2;
-            const isEmerald = stat.accent === "emerald";
-            return (
-              <motion.div
-                key={stat.label}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{
-                  duration: 0.45,
-                  delay: 0.55 + index * 0.08,
-                  ease: [0.22, 1, 0.36, 1],
-                }}
-                whileHover={{ y: -4 }}
-                className="glass-card glass-card-hover rounded-2xl p-5"
-              >
-                <div className="flex items-start justify-between gap-3">
-                  <div>
-                    <p className="font-heading text-base font-bold text-[#FAFAFA]">
-                      {stat.label}
-                    </p>
-                    <p className="mt-1 font-mono text-xs text-[#A1A1AA]">
-                      {stat.sublabel}
-                    </p>
-                  </div>
-                  <div
-                    className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border ${
-                      isEmerald
-                        ? "border-[#10B981]/25 bg-[#10B981]/10 text-[#10B981]"
-                        : "border-[#6366F1]/25 bg-[#6366F1]/10 text-[#6366F1]"
-                    }`}
-                  >
-                    <Icon className="h-4 w-4" />
-                  </div>
-                </div>
-              </motion.div>
-            );
-          })}
-        </div>
-
-        {/* Smooth Infinite Tech Marquee Ticker */}
+        {/* Interactive Monitor Screen + Code Overlay (Reference .sx-screen engine) */}
         <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.6, delay: 0.75 }}
-          className="relative mt-10 overflow-hidden rounded-xl border border-white/8 bg-[#111114]/60 py-3 [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]"
+          initial={{ opacity: 0, y: 28 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.65, delay: 0.42 }}
+          onMouseEnter={() => setPaused(true)}
+          onMouseLeave={() => setPaused(false)}
+          className="mt-10 sm:mt-12"
         >
-          <div className="animate-marquee flex w-max items-center gap-8 whitespace-nowrap">
-            {[...MARQUEE_STACK, ...MARQUEE_STACK].map((tech, idx) => (
-              <div
-                key={`${tech}-${idx}`}
-                className="inline-flex items-center gap-2 font-mono text-xs text-[#A1A1AA]"
-              >
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#10B981]/80" />
-                <span>{tech}</span>
+          <div
+            className="relative overflow-hidden rounded-2xl border border-white/12 bg-[#0D0D11]/95 transition-shadow duration-1000"
+            style={{
+              boxShadow: `0 24px 80px -24px ${activeNode.accent}55, 0 0 0 1px rgba(255,255,255,0.06)`,
+            }}
+          >
+            {/* Monitor Top Chrome */}
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/8 bg-[#111114]/95 px-4 py-3 sm:px-6">
+              <div className="flex items-center gap-2">
+                <span className="h-2.5 w-2.5 rounded-full bg-rose-500/80" />
+                <span className="h-2.5 w-2.5 rounded-full bg-amber-400/80" />
+                <span className="h-2.5 w-2.5 rounded-full bg-[#10B981]/90" />
+                <span className="ml-3 hidden font-mono text-xs text-[#A1A1AA] sm:inline">
+                  {activeNode.domain}
+                </span>
               </div>
-            ))}
+
+              <div className="flex items-center gap-2.5">
+                <button
+                  type="button"
+                  onClick={() => setShowCodeOverlay((prev) => !prev)}
+                  className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 font-mono text-[11px] transition-colors ${
+                    showCodeOverlay
+                      ? "border-[#6366F1]/50 bg-[#6366F1]/20 text-[#FAFAFA]"
+                      : "border-white/10 bg-[#09090B] text-[#A1A1AA] hover:text-[#FAFAFA]"
+                  }`}
+                >
+                  <Code2 className="h-3 w-3" />
+                  <span>{showCodeOverlay ? "Preview View" : "Inspect Code"}</span>
+                </button>
+                <a
+                  href={activeNode.href}
+                  target={activeNode.href.startsWith("http") ? "_blank" : undefined}
+                  rel={
+                    activeNode.href.startsWith("http")
+                      ? "noopener noreferrer"
+                      : undefined
+                  }
+                  className="inline-flex items-center gap-1.5 rounded-full border border-white/12 bg-[#09090B] px-3 py-1 font-mono text-[11px] text-[#FAFAFA] transition-colors hover:border-[#6366F1]/60"
+                >
+                  <span>View case study</span>
+                  <ExternalLink className="h-3 w-3 text-[#10B981]" />
+                </a>
+              </div>
+            </div>
+
+            {/* Active Screen Content */}
+            <div className="relative min-h-[250px] p-5 sm:min-h-[280px] sm:p-8">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={`${activeNode.id}-${showCodeOverlay ? "code" : "preview"}`}
+                  initial={{ opacity: 0, y: 10, scale: 0.99 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, y: -10, scale: 0.99 }}
+                  transition={{ duration: 0.3 }}
+                  className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12"
+                >
+                  {/* Left: Project / Stack Details */}
+                  <div className="lg:col-span-6">
+                    <div className="flex items-center gap-2.5">
+                      <span
+                        className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-mono text-[11px] font-medium"
+                        style={{
+                          backgroundColor: `${activeNode.accent}20`,
+                          color: activeNode.accent,
+                          border: `1px solid ${activeNode.accent}45`,
+                        }}
+                      >
+                        <Sparkles className="h-3 w-3" />
+                        {activeNode.category}
+                      </span>
+                      <span className="font-mono text-xs text-[#A1A1AA]">
+                        {activeNode.year}
+                      </span>
+                    </div>
+
+                    <h2 className="mt-4 font-heading text-2xl font-bold tracking-tight text-[#FAFAFA] sm:text-3xl">
+                      {activeNode.name}
+                    </h2>
+
+                    <ul className="mt-4 space-y-2.5">
+                      {activeNode.highlights.map((item) => (
+                        <li
+                          key={item}
+                          className="flex items-start gap-2.5 text-sm text-[#A1A1AA]"
+                        >
+                          <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#10B981]" />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  {/* Right: Interactive Terminal / Code Layer */}
+                  <div className="lg:col-span-6">
+                    <div className="rounded-xl border border-white/10 bg-[#09090B]/95 p-4 font-mono text-xs leading-relaxed shadow-inner sm:p-5">
+                      <div className="mb-3 flex items-center justify-between border-b border-white/8 pb-2.5 text-[11px] text-[#A1A1AA]">
+                        <span className="inline-flex items-center gap-1.5">
+                          <Terminal className="h-3.5 w-3.5 text-[#6366F1]" />
+                          {showCodeOverlay
+                            ? `src/modules/${activeNode.id}.ts`
+                            : `runtime://${activeNode.domain}`}
+                        </span>
+                        <span className="text-[#10B981]">
+                          {activeNode.lighthouse}
+                        </span>
+                      </div>
+                      <pre className="overflow-x-auto text-[11.5px] leading-6 text-[#FAFAFA] sm:text-xs">
+                        <code>{activeNode.codePreview.join("\n")}</code>
+                      </pre>
+                    </div>
+                  </div>
+                </motion.div>
+              </AnimatePresence>
+            </div>
+
+            {/* Bottom Git Commit Timeline Slider (Matches Reference Role=Slider) */}
+            <div className="border-t border-white/8 bg-[#09090B]/90 px-4 py-4 sm:px-6">
+              {/* Commit Metadata Line */}
+              <div className="mb-4 flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] text-[#A1A1AA] sm:text-xs">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="inline-flex items-center gap-1 text-[#10B981]">
+                    <GitBranch className="h-3.5 w-3.5" />
+                    {activeNode.branch}
+                  </span>
+                  <span>·</span>
+                  <span className="text-[#6366F1]">{activeNode.hash}</span>
+                  <span>·</span>
+                  <span className="text-[#FAFAFA]">
+                    {activeNode.commitMessage}
+                  </span>
+                  <span className="hidden sm:inline">·</span>
+                  <span className="hidden text-[#A1A1AA] sm:inline">
+                    {activeNode.domain}
+                  </span>
+                </div>
+                <span className="rounded-md border border-white/10 bg-[#111114] px-2 py-0.5 text-[11px] text-[#10B981]">
+                  {activeNode.lighthouse}
+                </span>
+              </div>
+
+              {/* Interactive Timeline Rail */}
+              <div
+                role="slider"
+                aria-label="Project timeline"
+                aria-valuemin={0}
+                aria-valuemax={HERO_TIMELINE_NODES.length - 1}
+                aria-valuenow={activeIndex}
+                tabIndex={0}
+                onKeyDown={(e) => {
+                  if (e.key === "ArrowRight") {
+                    setActiveIndex(
+                      (prev) => (prev + 1) % HERO_TIMELINE_NODES.length
+                    );
+                  } else if (e.key === "ArrowLeft") {
+                    setActiveIndex(
+                      (prev) =>
+                        (prev - 1 + HERO_TIMELINE_NODES.length) %
+                        HERO_TIMELINE_NODES.length
+                    );
+                  }
+                }}
+                className="relative pt-2 pb-1 focus:outline-none"
+              >
+                {/* Rail Base + Active Fill */}
+                <div className="relative h-[2px] w-full rounded-full bg-white/10">
+                  <motion.div
+                    className="h-full rounded-full bg-gradient-to-r from-[#6366F1] to-[#10B981]"
+                    animate={{ width: `${progressPercent}%` }}
+                    transition={{ type: "spring", stiffness: 260, damping: 28 }}
+                  />
+                </div>
+
+                {/* 5 Interactive Nodes */}
+                <div className="mt-3 grid grid-cols-5 gap-2">
+                  {HERO_TIMELINE_NODES.map((node, idx) => {
+                    const isActive = idx === activeIndex;
+                    return (
+                      <button
+                        key={node.id}
+                        type="button"
+                        onClick={() => setActiveIndex(idx)}
+                        className="group relative flex flex-col items-start text-left focus:outline-none"
+                      >
+                        {/* Node Dot aligned over rail */}
+                        <span
+                          className={`-mt-[19px] mb-2 flex h-3.5 w-3.5 items-center justify-center rounded-full border-2 border-[#09090B] transition-all ${
+                            isActive
+                              ? "scale-125 bg-[#6366F1] ring-4 ring-[#6366F1]/25"
+                              : idx < activeIndex
+                                ? "bg-[#10B981]"
+                                : "bg-white/25 group-hover:bg-white/60"
+                          }`}
+                        />
+                        <span
+                          className={`truncate font-mono text-[11px] transition-colors sm:text-xs ${
+                            isActive
+                              ? "font-semibold text-[#FAFAFA]"
+                              : "text-[#A1A1AA] group-hover:text-[#FAFAFA]"
+                          }`}
+                        >
+                          {node.name}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
           </div>
         </motion.div>
       </div>

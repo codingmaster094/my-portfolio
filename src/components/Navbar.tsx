@@ -2,14 +2,15 @@
 
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence, useScroll, useSpring } from "framer-motion";
-import { Download, Menu, X, ArrowUpRight } from "lucide-react";
+import { Download, Menu, X } from "lucide-react";
 
 const NAV_LINKS = [
-  { label: "About", href: "#about" },
-  { label: "Skills & Metrics", href: "#skills" },
+  { label: "Work", href: "#work" },
+  { label: "Services", href: "#services" },
+  { label: "Stack", href: "#stack" },
   { label: "Experience", href: "#experience" },
-  { label: "Projects", href: "#projects" },
-  { label: "AI Workflow", href: "#ai-workflow" },
+  { label: "About", href: "#about" },
+  { label: "FAQ", href: "#faq" },
   { label: "Contact", href: "#contact" },
 ];
 
@@ -39,21 +40,22 @@ export default function Navbar() {
     <header
       className={`sticky top-0 z-50 w-full transition-all duration-300 ${
         isScrolled
-          ? "border-b border-white/8 bg-[#09090B]/85 backdrop-blur-xl shadow-[0_8px_32px_rgba(0,0,0,0.45)]"
-          : "border-b border-transparent bg-[#09090B]/60 backdrop-blur-md"
+          ? "border-b border-white/8 bg-[#09090B]/88 backdrop-blur-xl shadow-[0_8px_32px_rgba(0,0,0,0.45)]"
+          : "border-b border-transparent bg-[#09090B]/70 backdrop-blur-md"
       }`}
     >
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        {/* Brand Logo */}
+      <div className="mx-auto flex h-20 max-w-[1360px] items-center justify-between px-5 sm:px-8 lg:px-10">
+        {/* Brand Wordmark (Matches Reference "theo . marlow" dot spacing) */}
         <a
-          href="#about"
-          className="group inline-flex items-center gap-2 font-mono text-sm font-semibold tracking-wider text-[#FAFAFA]"
+          href="#top"
+          className="group inline-flex items-center gap-1.5 font-mono text-sm font-semibold tracking-tight text-[#FAFAFA]"
         >
-          <span className="inline-flex h-2.5 w-2.5 rounded-full bg-[#6366F1] shadow-[0_0_12px_#6366F1] transition-transform group-hover:scale-110" />
-          <span>DIPAK.DEV</span>
+          <span>dipak</span>
+          <span className="inline-flex h-2 w-2 rounded-full bg-[#6366F1] shadow-[0_0_12px_#6366F1] transition-transform group-hover:scale-125" />
+          <span>dev</span>
         </a>
 
-        {/* Desktop Nav Links */}
+        {/* Center Nav Links */}
         <nav
           aria-label="Primary Navigation"
           className="hidden items-center gap-6 lg:flex"
@@ -70,40 +72,38 @@ export default function Navbar() {
           ))}
         </nav>
 
-        {/* Desktop CTAs */}
+        {/* Right Pill Availability Badge + Resume Download */}
         <div className="hidden items-center gap-3 md:flex">
-          <motion.a
-            whileHover={{ y: -1 }}
-            whileTap={{ scale: 0.98 }}
+          <a
             href="/Dipak_B_Gawale_Resume.pdf"
             download="Dipak_B_Gawale_Resume.pdf"
-            className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-[#111114] px-3.5 py-2 font-mono text-xs font-medium text-[#FAFAFA] transition-all hover:border-white/25 hover:bg-white/5"
+            className="inline-flex items-center gap-1.5 rounded-full border border-white/12 bg-[#111114]/80 px-3.5 py-2 font-mono text-xs text-[#A1A1AA] transition-colors hover:border-white/25 hover:text-[#FAFAFA]"
           >
-            <Download className="h-3.5 w-3.5 text-[#10B981]" />
-            <span>Download Resume</span>
-          </motion.a>
-          <motion.a
-            whileHover={{ y: -1, scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
+            <Download className="h-3.5 w-3.5 text-[#6366F1]" />
+            <span>Resume</span>
+          </a>
+
+          <a
             href="#contact"
-            className="group relative inline-flex items-center gap-1.5 overflow-hidden rounded-lg bg-[#6366F1] px-4 py-2 text-xs font-semibold text-white shadow-[0_0_20px_-4px_rgba(99,102,241,0.7)] transition-all hover:bg-[#5558E6] hover:shadow-[0_0_28px_-2px_rgba(99,102,241,0.9)]"
+            className="inline-flex items-center gap-2 rounded-full border border-white/16 bg-[#09090B]/70 px-4 py-2 font-mono text-xs font-medium text-[#FAFAFA] backdrop-blur-md transition-all hover:border-[#10B981]/50 hover:bg-[#111114]"
           >
-            <span
-              aria-hidden="true"
-              className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/25 to-transparent transition-transform duration-700 group-hover:translate-x-full"
-            />
-            <span className="relative z-10">Hire Me</span>
-            <ArrowUpRight className="relative z-10 h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-          </motion.a>
+            <span className="relative flex h-2 w-2">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#10B981] opacity-75" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-[#10B981]" />
+            </span>
+            <span>Available • Surat, IN</span>
+          </a>
         </div>
 
         {/* Mobile Menu Toggle */}
         <button
           type="button"
           onClick={() => setMobileOpen((prev) => !prev)}
-          aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
+          aria-label={
+            mobileOpen ? "Close navigation menu" : "Open navigation menu"
+          }
           aria-expanded={mobileOpen}
-          className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 bg-[#111114] text-[#FAFAFA] transition-colors hover:bg-white/5 lg:hidden"
+          className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/12 bg-[#111114] text-[#FAFAFA] transition-colors hover:bg-white/5 lg:hidden"
         >
           {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
         </button>
@@ -119,7 +119,7 @@ export default function Navbar() {
             transition={{ duration: 0.2 }}
             className="overflow-hidden border-t border-white/8 bg-[#09090B]/95 backdrop-blur-xl lg:hidden"
           >
-            <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-4 sm:px-6">
+            <div className="mx-auto flex max-w-[1360px] flex-col gap-2 px-5 py-4 sm:px-8">
               {NAV_LINKS.map((link) => (
                 <a
                   key={link.href}
@@ -135,7 +135,7 @@ export default function Navbar() {
                   href="/Dipak_B_Gawale_Resume.pdf"
                   download="Dipak_B_Gawale_Resume.pdf"
                   onClick={handleLinkClick}
-                  className="inline-flex flex-1 items-center justify-center gap-2 rounded-lg border border-white/10 bg-[#111114] px-4 py-2.5 font-mono text-xs font-medium text-[#FAFAFA]"
+                  className="inline-flex flex-1 items-center justify-center gap-2 rounded-full border border-white/12 bg-[#111114] px-4 py-2.5 font-mono text-xs font-medium text-[#FAFAFA]"
                 >
                   <Download className="h-3.5 w-3.5 text-[#10B981]" />
                   <span>Download Resume</span>
@@ -143,10 +143,9 @@ export default function Navbar() {
                 <a
                   href="#contact"
                   onClick={handleLinkClick}
-                  className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-[#6366F1] px-4 py-2.5 text-xs font-semibold text-white"
+                  className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-[#6366F1] px-4 py-2.5 text-xs font-semibold text-white"
                 >
-                  <span>Hire Me</span>
-                  <ArrowUpRight className="h-3.5 w-3.5" />
+                  <span>Start a project →</span>
                 </a>
               </div>
             </div>

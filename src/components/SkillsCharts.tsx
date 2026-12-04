@@ -47,7 +47,8 @@ function RadarCustomTooltip({
     <div className="rounded-xl border border-white/12 bg-[#111114]/95 px-3.5 py-2.5 shadow-xl backdrop-blur-md">
       <p className="text-xs font-semibold text-[#FAFAFA]">{item.axis}</p>
       <p className="mt-1 font-mono text-xs text-[#6366F1]">
-        Proficiency: <span className="font-bold text-[#10B981]">{item.score}%</span>
+        Proficiency:{" "}
+        <span className="font-bold text-[#10B981]">{item.score}%</span>
       </p>
     </div>
   );
@@ -68,11 +69,14 @@ function BarCustomTooltip({
     <div className="rounded-xl border border-white/12 bg-[#111114]/95 px-3.5 py-2.5 shadow-xl backdrop-blur-md">
       <div className="flex items-center justify-between gap-4">
         <p className="text-xs font-semibold text-[#FAFAFA]">{item.name}</p>
-        <span className="font-mono text-[11px] text-[#10B981]">{item.years}</span>
+        <span className="font-mono text-[11px] text-[#10B981]">
+          {item.years}
+        </span>
       </div>
       <p className="mt-1 text-[11px] text-[#A1A1AA]">{item.focus}</p>
       <p className="mt-1 font-mono text-xs text-[#6366F1]">
-        Depth: <span className="font-bold text-[#FAFAFA]">{item.proficiency}%</span>
+        Depth:{" "}
+        <span className="font-bold text-[#FAFAFA]">{item.proficiency}%</span>
       </p>
     </div>
   );
@@ -143,34 +147,41 @@ export default function SkillsCharts() {
   }, []);
 
   return (
-    <section
-      id="skills"
-      className="border-b border-white/8 py-20 sm:py-24"
-    >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 18 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.45 }}
-          className="mb-12 flex flex-col justify-between gap-4 md:flex-row md:items-end"
-        >
-          <div>
-            <span className="font-mono text-xs font-medium uppercase tracking-widest text-[#6366F1]">
-              01 / Interactive Metrics
+    <section id="stack" className="border-b border-white/8 py-20 sm:py-28">
+      <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-10">
+        {/* Reference-Style 2-Column Stack Intro */}
+        <div className="mb-12 grid grid-cols-1 items-end gap-8 lg:grid-cols-12">
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-80px" }}
+            transition={{ duration: 0.45 }}
+            className="lg:col-span-7"
+          >
+            <span className="font-mono text-xs font-medium tracking-wider text-[#6366F1]">
+              {"// the stack"}
             </span>
-            <h2 className="mt-2 font-heading text-3xl font-bold tracking-tight text-[#FAFAFA] sm:text-4xl">
-              Skills &amp; Engineering Analytics
+            <h2 className="mt-3 font-heading text-3xl font-bold tracking-tight text-[#FAFAFA] sm:text-5xl">
+              Proven tools, chosen on purpose.
             </h2>
-          </div>
-          <p className="max-w-md text-sm leading-relaxed text-[#A1A1AA]">
-            Live-fetched from <code className="font-mono text-xs text-[#10B981]">GET /api/skills</code>{" "}
-            and visualized across core full-stack, Shopify e-commerce, and AI-assisted delivery pillars.
-          </p>
-        </motion.div>
+          </motion.div>
 
-        {/* Loading / Error States */}
+          <motion.p
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-80px" }}
+            transition={{ duration: 0.45, delay: 0.08 }}
+            className="text-sm leading-relaxed text-[#A1A1AA] lg:col-span-5"
+          >
+            Live-fetched from{" "}
+            <code className="font-mono text-xs text-[#10B981]">
+              GET /api/skills
+            </code>
+            . Combining React &amp; Next.js frontend craft, Shopify Liquid
+            architecture, MongoDB Atlas backends, and AI-assisted delivery.
+          </motion.p>
+        </div>
+
         {loading && (
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
             <div className="glass-card h-[390px] animate-pulse rounded-2xl p-6" />
@@ -184,7 +195,7 @@ export default function SkillsCharts() {
             <button
               type="button"
               onClick={() => void fetchSkills()}
-              className="inline-flex items-center gap-2 rounded-lg border border-white/10 bg-[#111114] px-4 py-2 text-xs font-medium text-[#FAFAFA] hover:bg-white/5"
+              className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-[#111114] px-4 py-2 text-xs font-medium text-[#FAFAFA] hover:bg-white/5"
             >
               <RefreshCw className="h-3.5 w-3.5" />
               <span>Retry</span>
@@ -194,7 +205,6 @@ export default function SkillsCharts() {
 
         {!loading && !error && data && (
           <>
-            {/* 2-Column Bento Charts */}
             <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
               {/* Radar Chart */}
               <motion.div
@@ -350,7 +360,7 @@ export default function SkillsCharts() {
               </motion.div>
             </div>
 
-            {/* Categorized Tech Pills */}
+            {/* Categorized Tool Pills */}
             <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
               {data.categories.map((category, idx) => {
                 const isEmerald = category.accent === "emerald";
@@ -381,8 +391,12 @@ export default function SkillsCharts() {
                         <motion.span
                           key={skill}
                           whileHover={{ y: -2, scale: 1.04 }}
-                          transition={{ type: "spring", stiffness: 400, damping: 20 }}
-                          className="cursor-default rounded-lg border border-white/8 bg-[#09090B]/80 px-2.5 py-1 font-mono text-xs text-[#A1A1AA] transition-colors hover:border-[#6366F1]/45 hover:text-[#FAFAFA]"
+                          transition={{
+                            type: "spring",
+                            stiffness: 400,
+                            damping: 20,
+                          }}
+                          className="cursor-default rounded-full border border-white/10 bg-[#09090B]/85 px-3 py-1 font-mono text-xs text-[#A1A1AA] transition-colors hover:border-[#6366F1]/50 hover:text-[#FAFAFA]"
                         >
                           {skill}
                         </motion.span>
