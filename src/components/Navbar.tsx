@@ -75,8 +75,8 @@ export default function Navbar() {
         {/* Right Pill Availability Badge + Resume Download */}
         <div className="hidden items-center gap-3 md:flex">
           <a
-            href="/Dipak_B_Gawale_Resume.pdf"
-            download="Dipak_B_Gawale_Resume.pdf"
+            href="/Dipak_Gawale_Resume.pdf"
+            download="Dipak_Gawale_Resume.pdf"
             className="inline-flex items-center gap-1.5 rounded-full border border-white/12 bg-[#111114]/80 px-3.5 py-2 font-mono text-xs text-[#A1A1AA] transition-colors hover:border-white/25 hover:text-[#FAFAFA]"
           >
             <Download className="h-3.5 w-3.5 text-[#6366F1]" />
@@ -132,8 +132,8 @@ export default function Navbar() {
               ))}
               <div className="mt-2 flex flex-col gap-2 border-t border-white/8 pt-3 sm:flex-row">
                 <a
-                  href="/Dipak_B_Gawale_Resume.pdf"
-                  download="Dipak_B_Gawale_Resume.pdf"
+                  href="/Dipak_Gawale_Resume.pdf"
+                  download="Dipak_Gawale_Resume.pdf"
                   onClick={handleLinkClick}
                   className="inline-flex flex-1 items-center justify-center gap-2 rounded-full border border-white/12 bg-[#111114] px-4 py-2.5 font-mono text-xs font-medium text-[#FAFAFA]"
                 >

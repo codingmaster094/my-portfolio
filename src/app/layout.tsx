@@ -24,15 +24,14 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 const SITE_TITLE =
-  "Dipak B. Gawale — Full Stack Developer | React, Next.js, Node.js & Shopify";
+  "Dipak Gawale — Full Stack Developer | React, Next.js, Node.js & Shopify";
 const SITE_DESCRIPTION =
-  "Personal developer portfolio of Dipak B. Gawale — Full Stack Developer with 4+ years of experience building scalable Next.js applications, custom Shopify storefronts, and AI-accelerated workflows in Surat, India.";
+  "Personal developer portfolio of Dipak Gawale — Full Stack Developer with 4+ years of experience building scalable Next.js applications, custom Shopify storefronts, and AI-accelerated workflows in Surat, India.";
 
 export const metadata: Metadata = {
   title: SITE_TITLE,
   description: SITE_DESCRIPTION,
   keywords: [
-    "Dipak B. Gawale",
     "Dipak Gawale",
     "Full Stack Developer",
     "Next.js Developer",
@@ -42,8 +41,8 @@ export const metadata: Metadata = {
     "MongoDB Atlas",
     "Surat India",
   ],
-  authors: [{ name: "Dipak B. Gawale", url: "https://ktc-b-wing.vercel.app/" }],
-  creator: "Dipak B. Gawale",
+  authors: [{ name: "Dipak Gawale", url: "https://ktc-b-wing.vercel.app/" }],
+  creator: "Dipak Gawale",
   openGraph: {
     type: "website",
     locale: "en_IN",
@@ -65,7 +64,7 @@ export const metadata: Metadata = {
 const personJsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
-  name: "Dipak B. Gawale",
+  name: "Dipak Gawale",
   alternateName: "DIPAK.DEV",
   jobTitle: "Full Stack Developer",
   description: SITE_DESCRIPTION,
@@ -89,7 +88,11 @@ const personJsonLd = {
     "JSON-LD Schema",
     "AI-Assisted Development",
   ],
-  sameAs: ["https://ktc-b-wing.vercel.app/", "https://www.ellitee.com/"],
+  sameAs: [
+    "https://ktc-b-wing.vercel.app/",
+    "https://www.ellitee.com/",
+    "https://www.underpinningslingerie.com/",
+  ],
 };
 
 export default function RootLayout({

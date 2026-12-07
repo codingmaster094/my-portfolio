@@ -15,15 +15,15 @@ endobj
 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
 endobj
 6 0 obj
-<< /Length 5091 >>
+<< /Length 5518 >>
 stream
 0.39 0.40 0.95 rg 48 776 516 3 re f
 0.88 0.90 0.94 rg 48 685 516 0.7 re f
 0.88 0.90 0.94 rg 48 599 516 0.7 re f
 0.88 0.90 0.94 rg 48 495 516 0.7 re f
 0.88 0.90 0.94 rg 48 289 516 0.7 re f
-0.88 0.90 0.94 rg 48 161 516 0.7 re f
-BT /F2 20 Tf 0.06 0.09 0.16 rg 48 752 Td (DIPAK B. GAWALE) Tj ET
+0.88 0.90 0.94 rg 48 123 516 0.7 re f
+BT /F2 20 Tf 0.06 0.09 0.16 rg 48 752 Td (DIPAK GAWALE) Tj ET
 BT /F2 10 Tf 0.23 0.31 0.85 rg 48 734 Td (FULL STACK DEVELOPER | REACT.JS | NODE.JS | SHOPIFY) Tj ET
 BT /F1 9 Tf 0.35 0.38 0.44 rg 48 718 Td (Surat, Gujarat, India  |  +91 8160711253  |  gawaledipak109@gmail.com) Tj ET
 BT /F2 11 Tf 0.06 0.09 0.16 rg 48 690 Td (PROFESSIONAL SUMMARY) Tj ET
@@ -50,16 +50,19 @@ BT /F1 9.2 Tf 0.18 0.21 0.27 rg 48 352 Td (- Implemented backend server logic an
 BT /F1 9.2 Tf 0.18 0.21 0.27 rg 48 338 Td (- Integrated third-party REST APIs, ensuring reliable data communication between client and server layers.) Tj ET
 BT /F1 9.2 Tf 0.18 0.21 0.27 rg 48 324 Td (- Systematically debugged and resolved application bugs to elevate software stability and reliability.) Tj ET
 BT /F2 11 Tf 0.06 0.09 0.16 rg 48 294 Td (KEY PROJECTS) Tj ET
-BT /F2 9.8 Tf 0.06 0.09 0.16 rg 48 276 Td (1. KTC B-Wing - Flat Management System \(Full Stack Developer\)  |  https://ktc-b-wing.vercel.app/) Tj ET
-BT /F1 9 Tf 0.23 0.31 0.85 rg 48 262 Td (Tech: Next.js, Next.js Route Handlers / API Routes, MongoDB Atlas, Antigravity AI) Tj ET
-BT /F1 9.2 Tf 0.18 0.21 0.27 rg 48 248 Td (- Role-Based Access Control \(RBAC\) for Admin & User dashboards, maintenance tracking & event scheduling.) Tj ET
-BT /F2 9.8 Tf 0.06 0.09 0.16 rg 48 224 Td (2. Ellitee - Beauty & Personal Care E-commerce Store \(Shopify Developer\)  |  https://www.ellitee.com/) Tj ET
-BT /F1 9 Tf 0.06 0.56 0.40 rg 48 210 Td (Tech: Shopify, Liquid, HTML5, CSS3, JavaScript, Metafields, Metaobjects, JSON-LD Schema, Judge.me) Tj ET
-BT /F1 9.2 Tf 0.18 0.21 0.27 rg 48 196 Td (- Custom Shopify storefront coded from scratch, dynamic product blocks, Judge.me & JSON-LD SEO schema.) Tj ET
-BT /F2 11 Tf 0.06 0.09 0.16 rg 48 166 Td (EDUCATION & AI WORKFLOW) Tj ET
-BT /F1 9.5 Tf 0.18 0.21 0.27 rg 48 149 Td (Industrial Training Institute \(ITI\) - Trade: Mechanic) Tj ET
-BT /F1 9.2 Tf 0.18 0.21 0.27 rg 48 135 Td (AI Coding Workflow: Cursor & Antigravity \(generation, refactoring\) | Claude \(architecture, API design, debugging\)) Tj ET
-BT /F1 9.2 Tf 0.18 0.21 0.27 rg 48 121 Td (Core Competencies: Full-Stack Development, E-commerce Optimization, REST API Integration, Agile Execution) Tj ET
+BT /F2 9.6 Tf 0.06 0.09 0.16 rg 48 276 Td (1. KTC B-Wing - Flat Management System \(Full Stack Developer\)  |  https://ktc-b-wing.vercel.app/) Tj ET
+BT /F1 8.8 Tf 0.23 0.31 0.85 rg 48 263 Td (Tech: Next.js, Next.js Route Handlers / API Routes, MongoDB Atlas, Antigravity AI) Tj ET
+BT /F1 9 Tf 0.18 0.21 0.27 rg 48 250 Td (- Role-Based Access Control \(RBAC\) for Admin & User dashboards, maintenance tracking & event scheduling.) Tj ET
+BT /F2 9.6 Tf 0.06 0.09 0.16 rg 48 229 Td (2. Ellitee - Beauty & Personal Care E-commerce Store \(Shopify Developer\)  |  https://www.ellitee.com/) Tj ET
+BT /F1 8.8 Tf 0.06 0.56 0.40 rg 48 216 Td (Tech: Shopify, Liquid, HTML5, CSS3, JavaScript, Metafields, Metaobjects, JSON-LD Schema, Judge.me) Tj ET
+BT /F1 9 Tf 0.18 0.21 0.27 rg 48 203 Td (- Custom Shopify storefront coded from scratch, dynamic product blocks, Judge.me & JSON-LD SEO schema.) Tj ET
+BT /F2 9.6 Tf 0.06 0.09 0.16 rg 48 182 Td (3. Underpinnings Lingerie - End-to-End Shopify Store  |  https://www.underpinningslingerie.com/) Tj ET
+BT /F1 8.8 Tf 0.06 0.56 0.40 rg 48 169 Td (Tech: Shopify, Liquid, HTML5, CSS3, JavaScript, Metafields, Metaobjects, JSON-LD Schema) Tj ET
+BT /F1 9 Tf 0.18 0.21 0.27 rg 48 156 Td (- Scratch-to-end Shopify theme build, inclusive sizing catalog \(28A-54N / XS-3X\) & bra-fitting flows.) Tj ET
+BT /F2 11 Tf 0.06 0.09 0.16 rg 48 128 Td (EDUCATION & AI WORKFLOW) Tj ET
+BT /F1 9.3 Tf 0.18 0.21 0.27 rg 48 112 Td (Industrial Training Institute \(ITI\) - Trade: Mechanic) Tj ET
+BT /F1 9 Tf 0.18 0.21 0.27 rg 48 98 Td (AI Coding Workflow: Cursor & Antigravity \(generation, refactoring\) | Claude \(architecture, API design, debugging\)) Tj ET
+BT /F1 9 Tf 0.18 0.21 0.27 rg 48 84 Td (Core Competencies: Full-Stack Development, E-commerce Optimization, REST API Integration, Agile Execution) Tj ET
 endstream
 endobj
 xref
@@ -74,5 +77,5 @@ xref
 trailer
 << /Size 7 /Root 1 0 R >>
 startxref
-5539
+5966
 %%EOF

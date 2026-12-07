@@ -4,12 +4,12 @@ import type {
 } from "@/types/portfolio";
 
 export const PROFILE_DATA = {
-  name: "Dipak B. Gawale",
+  name: "Dipak Gawale",
   brand: "dipak . dev",
   role: "Full Stack Developer | React.js • Node.js • Next.js • Shopify",
   location: "Surat, Gujarat, India",
   statusBadge: "Available for Work • Surat, IN",
-  heroEyebrow: "// Dipak B. Gawale — Full Stack & Shopify Developer, Surat",
+  heroEyebrow: "// Dipak Gawale — Full Stack & Shopify Developer, Surat",
   email: "gawaledipak109@gmail.com",
   phone: "+91 8160711253",
   phoneRaw: "8160711253",
@@ -153,27 +153,27 @@ export const HERO_TIMELINE_NODES: HeroCommitNode[] = [
     ],
   },
   {
-    id: "vasundhara",
-    name: "Vasundhara",
-    category: "Web Engineering",
-    year: "2022–23",
-    hash: "1e84f09",
-    branch: "core",
-    commitMessage: "feat: restful node endpoints & react ui kit",
-    domain: "vasundhara.api",
-    href: "#experience",
-    lighthouse: "1+ Yr",
-    accent: "#6366F1",
+    id: "underpinnings",
+    name: "Underpinnings",
+    category: "Shopify Scratch-to-End",
+    year: "2025",
+    hash: "3d7e4b1",
+    branch: "main",
+    commitMessage: "feat: scratch-to-end shopify theme & fit booking",
+    domain: "www.underpinningslingerie.com",
+    href: "https://www.underpinningslingerie.com/",
+    lighthouse: "LH 98",
+    accent: "#10B981",
     codePreview: [
-      'router.post("/api/sync", async (req, res) => {',
-      '  const data = await fetchThirdPartyREST(req.body);',
-      '  return res.status(200).json({ synced: data.ok });',
-      '});',
+      '{% section "fit-consultation-banner" %}',
+      '{% assign sizes = product.options_by_name["Size"].values %}',
+      '{% render "inclusive-size-matrix", sizes: sizes %}',
+      '{{ "storefront-core.js" | asset_url | script_tag }}',
     ],
     highlights: [
-      "Interactive React.js UI Components",
-      "Node.js REST Endpoints & 3rd-Party Integrations",
-      "Systematic Bug Fixing & Stability Testing",
+      "Complete Shopify Store Built from Scratch to Launch",
+      "Inclusive Size Matrix (28A–54N) & Product Filtering",
+      "Bra-Fitting Consultation Flows & Checkout Optimization",
     ],
   },
 ];
@@ -181,6 +181,7 @@ export const HERO_TIMELINE_NODES: HeroCommitNode[] = [
 export const MARQUEE_ITEMS = [
   "KTC B-Wing",
   "Ellitee",
+  "Underpinnings Lingerie",
   "Trio Spire IT",
   "Vasundhara Infotech",
   "Next.js App Router",
@@ -377,6 +378,54 @@ export const PROJECTS_DATA: PortfolioProject[] = [
     metrics: [
       { label: "Platform", value: "Custom Liquid Theme" },
       { label: "SEO & Reviews", value: "JSON-LD + Judge.me" },
+    ],
+  },
+  {
+    id: "underpinnings-shopify",
+    slug: "underpinnings-shopify",
+    title: "Underpinnings Lingerie — End-to-End Shopify Store",
+    subtitle: "Scratch-to-End Boutique & Bra-Fitting E-Commerce Build",
+    role: "Shopify Developer",
+    category: "shopify",
+    liveUrl: "https://www.underpinningslingerie.com/",
+    techStack: [
+      "Shopify",
+      "Liquid",
+      "HTML5",
+      "CSS3",
+      "JavaScript",
+      "Metafields",
+      "Metaobjects",
+      "JSON-LD Schema",
+      "Responsive UI",
+    ],
+    summary:
+      "Built a complete Shopify e-commerce storefront from scratch to end for a premier boutique lingerie and bra-fitting brand, supporting multi-brand merchandising and inclusive sizing.",
+    highlights: [
+      {
+        label: "Scratch-to-End Storefront Build",
+        detail:
+          "Architected and launched the full Shopify store from ground zero with custom Liquid sections, snippets, and responsive templates.",
+      },
+      {
+        label: "Inclusive Catalog & Variant UX",
+        detail:
+          "Structured collections and variant selectors for an extensive size range (28A–54N & XS–3X) across multiple international brands.",
+      },
+      {
+        label: "Service & Consultation Flows",
+        detail:
+          "Designed dedicated content sections and booking journeys for personalized bra-fitting consultations alongside retail shopping.",
+      },
+      {
+        label: "Performance & SEO Optimization",
+        detail:
+          "Optimized mobile navigation, asset loading speed, structured product metadata, and conversion-ready checkout usability.",
+      },
+    ],
+    metrics: [
+      { label: "Delivery", value: "Scratch to Launch" },
+      { label: "Catalog", value: "Multi-Brand + Sizing" },
     ],
   },
 ];

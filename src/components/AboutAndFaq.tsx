@@ -161,8 +161,8 @@ export default function AboutAndFaq() {
                 <motion.a
                   whileHover={{ scale: 1.02, y: -1 }}
                   whileTap={{ scale: 0.98 }}
-                  href="/Dipak_B_Gawale_Resume.pdf"
-                  download="Dipak_B_Gawale_Resume.pdf"
+                  href="/Dipak_Gawale_Resume.pdf"
+                  download="Dipak_Gawale_Resume.pdf"
                   className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#111114]/90 px-6 py-3 text-sm font-semibold text-[#FAFAFA] transition-colors hover:border-white/30 hover:bg-white/5"
                 >
                   <Download className="h-4 w-4 text-[#10B981]" />

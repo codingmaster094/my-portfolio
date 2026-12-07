@@ -192,7 +192,11 @@ export default function Projects() {
                 exit={{ opacity: 0, y: -8 }}
                 transition={{ duration: 0.25 }}
                 className={`grid grid-cols-1 gap-6 ${
-                  projects.length > 1 ? "lg:grid-cols-2" : "lg:max-w-3xl"
+                  projects.length >= 3
+                    ? "lg:grid-cols-3"
+                    : projects.length === 2
+                      ? "lg:grid-cols-2"
+                      : "lg:max-w-3xl"
                 }`}
               >
                 {projects.map((project, pIdx) => {

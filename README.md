@@ -1,6 +1,6 @@
 # DIPAK.DEV — Personal Developer Portfolio
 
-A high-performance, dark-tech personal developer portfolio for **Dipak B. Gawale** (Full Stack Developer & Shopify Engineer), built with Next.js App Router, TypeScript, Tailwind CSS, Framer Motion, Recharts, MongoDB Atlas, and Nodemailer.
+A high-performance, dark-tech personal developer portfolio for **Dipak Gawale** (Full Stack Developer & Shopify Engineer), built with Next.js App Router, TypeScript, Tailwind CSS, Framer Motion, Recharts, MongoDB Atlas, and Nodemailer.
 
 ## Tech Stack
 - **Framework:** Next.js 16 (App Router) & TypeScript
@@ -30,3 +30,4 @@ A high-performance, dark-tech personal developer portfolio for **Dipak B. Gawale
 ## Live Links
 - **KTC B-Wing — Flat Management System:** https://ktc-b-wing.vercel.app/
 - **Ellitee — Beauty & Personal Care Store:** https://www.ellitee.com/
+- **Underpinnings Lingerie — End-to-End Shopify Store:** https://www.underpinningslingerie.com/

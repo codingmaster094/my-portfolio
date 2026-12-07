@@ -103,8 +103,18 @@ export default function Footer() {
                 </li>
                 <li>
                   <a
-                    href="/Dipak_B_Gawale_Resume.pdf"
-                    download="Dipak_B_Gawale_Resume.pdf"
+                    href="https://www.underpinningslingerie.com/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-[#FAFAFA]"
+                  >
+                    Underpinnings Lingerie
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="/Dipak_Gawale_Resume.pdf"
+                    download="Dipak_Gawale_Resume.pdf"
                     className="hover:text-[#FAFAFA]"
                   >
                     Download CV
