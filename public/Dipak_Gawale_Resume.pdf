@@ -15,7 +15,7 @@ endobj
 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
 endobj
 6 0 obj
-<< /Length 5518 >>
+<< /Length 5524 >>
 stream
 0.39 0.40 0.95 rg 48 776 516 3 re f
 0.88 0.90 0.94 rg 48 685 516 0.7 re f
@@ -38,13 +38,13 @@ BT /F1 9.5 Tf 0.18 0.21 0.27 rg 48 559 Td (E-Commerce: Shopify Theme Dev, Liquid
 BT /F1 9.5 Tf 0.18 0.21 0.27 rg 48 545 Td (AI & Automation: Cursor, Antigravity, Claude, Task & Workflow Automation) Tj ET
 BT /F1 9.5 Tf 0.18 0.21 0.27 rg 48 531 Td (Tools & Practices: Git, App Integrations \(Judge.me\), API Integration, Debugging, Agile Development) Tj ET
 BT /F2 11 Tf 0.06 0.09 0.16 rg 48 500 Td (PROFESSIONAL EXPERIENCE) Tj ET
-BT /F2 10 Tf 0.06 0.09 0.16 rg 48 482 Td (Trio Spire IT Solutions - Full Stack Developer  |  3 Years \(2 Yrs 11 Mos\) | Surat, India) Tj ET
+BT /F2 10 Tf 0.06 0.09 0.16 rg 48 482 Td (Trio Spire IT Solutions - Full Stack Developer  |  1 Nov 2023 - Present | Surat, India) Tj ET
 BT /F1 9.2 Tf 0.18 0.21 0.27 rg 48 466 Td (- Architected and deployed responsive web applications and full-stack solutions using React.js and Node.js.) Tj ET
 BT /F1 9.2 Tf 0.18 0.21 0.27 rg 48 452 Td (- Engineered custom Shopify storefronts, leveraging Liquid, theme sections, snippets, and templates.) Tj ET
 BT /F1 9.2 Tf 0.18 0.21 0.27 rg 48 438 Td (- Designed and executed automated development workflows to reduce manual coding overhead.) Tj ET
 BT /F1 9.2 Tf 0.18 0.21 0.27 rg 48 424 Td (- Utilized AI-assisted coding tools \(Cursor, Antigravity, Claude\) to streamline implementations & debugging.) Tj ET
 BT /F1 9.2 Tf 0.18 0.21 0.27 rg 48 410 Td (- Troubleshot critical issues, optimized web performance, and managed continuous client maintenance.) Tj ET
-BT /F2 10 Tf 0.06 0.09 0.16 rg 48 382 Td (Vasundhara Infotech - Web Developer  |  1 Year 2 Months | Surat, India) Tj ET
+BT /F2 10 Tf 0.06 0.09 0.16 rg 48 382 Td (Vasundhara Infotech - Web Developer  |  12 Sep 2022 - 11 Oct 2023 | Surat, India) Tj ET
 BT /F1 9.2 Tf 0.18 0.21 0.27 rg 48 366 Td (- Developed interactive UI components and client-side features for web applications using React.js.) Tj ET
 BT /F1 9.2 Tf 0.18 0.21 0.27 rg 48 352 Td (- Implemented backend server logic and RESTful endpoints using Node.js to manage data flow.) Tj ET
 BT /F1 9.2 Tf 0.18 0.21 0.27 rg 48 338 Td (- Integrated third-party REST APIs, ensuring reliable data communication between client and server layers.) Tj ET
@@ -77,5 +77,5 @@ xref
 trailer
 << /Size 7 /Root 1 0 R >>
 startxref
-5966
+5972
 %%EOF

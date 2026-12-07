@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type MouseEvent } from "react";
+import Image from "next/image";
 import {
   motion,
   AnimatePresence,
@@ -308,24 +309,40 @@ export default function Hero() {
                     </ul>
                   </div>
 
-                  {/* Right: Interactive Terminal / Code Layer */}
+                  {/* Right: Live Project Screenshot or Interactive Terminal / Code Layer */}
                   <div className="lg:col-span-6">
-                    <div className="rounded-xl border border-white/10 bg-[#09090B]/95 p-4 font-mono text-xs leading-relaxed shadow-inner sm:p-5">
-                      <div className="mb-3 flex items-center justify-between border-b border-white/8 pb-2.5 text-[11px] text-[#A1A1AA]">
-                        <span className="inline-flex items-center gap-1.5">
-                          <Terminal className="h-3.5 w-3.5 text-[#6366F1]" />
-                          {showCodeOverlay
-                            ? `src/modules/${activeNode.id}.ts`
-                            : `runtime://${activeNode.domain}`}
-                        </span>
-                        <span className="text-[#10B981]">
-                          {activeNode.lighthouse}
-                        </span>
+                    {activeNode.image && !showCodeOverlay ? (
+                      <div className="relative aspect-[16/9] w-full overflow-hidden rounded-xl border border-white/12 bg-[#09090B] shadow-inner">
+                        <Image
+                          src={activeNode.image}
+                          alt={`${activeNode.name} preview`}
+                          fill
+                          sizes="(max-width: 1024px) 100vw, 50vw"
+                          className="object-cover object-top"
+                        />
+                        <div
+                          aria-hidden="true"
+                          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#09090B]/60 via-transparent to-transparent"
+                        />
                       </div>
-                      <pre className="overflow-x-auto text-[11.5px] leading-6 text-[#FAFAFA] sm:text-xs">
-                        <code>{activeNode.codePreview.join("\n")}</code>
-                      </pre>
-                    </div>
+                    ) : (
+                      <div className="rounded-xl border border-white/10 bg-[#09090B]/95 p-4 font-mono text-xs leading-relaxed shadow-inner sm:p-5">
+                        <div className="mb-3 flex items-center justify-between border-b border-white/8 pb-2.5 text-[11px] text-[#A1A1AA]">
+                          <span className="inline-flex items-center gap-1.5">
+                            <Terminal className="h-3.5 w-3.5 text-[#6366F1]" />
+                            {showCodeOverlay
+                              ? `src/modules/${activeNode.id}.ts`
+                              : `runtime://${activeNode.domain}`}
+                          </span>
+                          <span className="text-[#10B981]">
+                            {activeNode.lighthouse}
+                          </span>
+                        </div>
+                        <pre className="overflow-x-auto text-[11.5px] leading-6 text-[#FAFAFA] sm:text-xs">
+                          <code>{activeNode.codePreview.join("\n")}</code>
+                        </pre>
+                      </div>
+                    )}
                   </div>
                 </motion.div>
               </AnimatePresence>

@@ -8,6 +8,7 @@ export interface PortfolioProject {
   role: string;
   category: "fullstack" | "shopify";
   liveUrl: string;
+  image: string;
   techStack: string[];
   summary: string;
   highlights: {

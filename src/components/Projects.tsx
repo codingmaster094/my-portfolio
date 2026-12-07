@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, useCallback } from "react";
+import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   ExternalLink,
@@ -222,20 +223,41 @@ export default function Projects() {
                       />
 
                       <div>
-                        {/* Live Browser Preview Chrome */}
-                        <div className="mb-5 flex items-center justify-between rounded-xl border border-white/8 bg-[#09090B]/90 px-3.5 py-2">
-                          <div className="flex items-center gap-1.5">
-                            <span className="h-2 w-2 rounded-full bg-rose-500/75" />
-                            <span className="h-2 w-2 rounded-full bg-amber-400/75" />
-                            <span className="h-2 w-2 rounded-full bg-[#10B981]/80" />
+                        {/* Live Browser Preview Chrome + Project Screenshot */}
+                        <div className="mb-5 overflow-hidden rounded-xl border border-white/10 bg-[#09090B]/95">
+                          <div className="flex items-center justify-between border-b border-white/8 px-3.5 py-2">
+                            <div className="flex items-center gap-1.5">
+                              <span className="h-2 w-2 rounded-full bg-rose-500/75" />
+                              <span className="h-2 w-2 rounded-full bg-amber-400/75" />
+                              <span className="h-2 w-2 rounded-full bg-[#10B981]/80" />
+                            </div>
+                            <span className="truncate px-3 font-mono text-[11px] text-[#A1A1AA]">
+                              {domainLabel}
+                            </span>
+                            <span className="inline-flex items-center gap-1 font-mono text-[10px] text-[#10B981]">
+                              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#10B981]" />
+                              LIVE
+                            </span>
                           </div>
-                          <span className="truncate px-3 font-mono text-[11px] text-[#A1A1AA]">
-                            {domainLabel}
-                          </span>
-                          <span className="inline-flex items-center gap-1 font-mono text-[10px] text-[#10B981]">
-                            <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#10B981]" />
-                            LIVE
-                          </span>
+
+                          <a
+                            href={project.liveUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="relative block aspect-[16/9] w-full overflow-hidden bg-[#111114]"
+                          >
+                            <Image
+                              src={project.image}
+                              alt={`${project.title} preview`}
+                              fill
+                              sizes="(max-width: 1024px) 100vw, 33vw"
+                              className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.04]"
+                            />
+                            <div
+                              aria-hidden="true"
+                              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#09090B]/70 via-transparent to-transparent"
+                            />
+                          </a>
                         </div>
 
                         <div className="flex flex-wrap items-center justify-between gap-3">

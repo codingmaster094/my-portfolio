@@ -47,6 +47,7 @@ export interface HeroCommitNode {
   href: string;
   lighthouse: string;
   accent: string;
+  image?: string;
   codePreview: string[];
   highlights: string[];
 }
@@ -64,6 +65,7 @@ export const HERO_TIMELINE_NODES: HeroCommitNode[] = [
     href: "https://ktc-b-wing.vercel.app/",
     lighthouse: "LH 99",
     accent: "#6366F1",
+    image: "/images/projects/ktc-b-wing.png",
     codePreview: [
       'export async function GET(req: NextRequest) {',
       '  const session = await verifyRBAC(req, "ADMIN");',
@@ -89,6 +91,7 @@ export const HERO_TIMELINE_NODES: HeroCommitNode[] = [
     href: "https://www.ellitee.com/",
     lighthouse: "LH 98",
     accent: "#10B981",
+    image: "/images/projects/ellitee.jpg",
     codePreview: [
       '{% assign benefits = product.metafields.custom.ingredients.value %}',
       '{% for item in benefits %}',
@@ -164,6 +167,7 @@ export const HERO_TIMELINE_NODES: HeroCommitNode[] = [
     href: "https://www.underpinningslingerie.com/",
     lighthouse: "LH 98",
     accent: "#10B981",
+    image: "/images/projects/underpinnings.jpg",
     codePreview: [
       '{% section "fit-consultation-banner" %}',
       '{% assign sizes = product.options_by_name["Size"].values %}',
@@ -297,6 +301,7 @@ export const PROJECTS_DATA: PortfolioProject[] = [
     role: "Full Stack Developer",
     category: "fullstack",
     liveUrl: "https://ktc-b-wing.vercel.app/",
+    image: "/images/projects/ktc-b-wing.png",
     techStack: [
       "Next.js",
       "Next.js Route Handlers / API Routes",
@@ -340,6 +345,7 @@ export const PROJECTS_DATA: PortfolioProject[] = [
     role: "Shopify Developer",
     category: "shopify",
     liveUrl: "https://www.ellitee.com/",
+    image: "/images/projects/ellitee.jpg",
     techStack: [
       "Shopify",
       "Liquid",
@@ -388,6 +394,7 @@ export const PROJECTS_DATA: PortfolioProject[] = [
     role: "Shopify Developer",
     category: "shopify",
     liveUrl: "https://www.underpinningslingerie.com/",
+    image: "/images/projects/underpinnings.jpg",
     techStack: [
       "Shopify",
       "Liquid",
@@ -565,7 +572,7 @@ export const EXPERIENCE_DATA = [
     id: "trio-spire",
     company: "Trio Spire IT Solutions",
     role: "Full Stack Developer",
-    duration: "3 Years (2 Yrs 11 Mos)",
+    duration: "1 Nov 2023 – Present",
     location: "Surat, India",
     badge: "Current / Latest",
     bullets: [
@@ -580,7 +587,7 @@ export const EXPERIENCE_DATA = [
     id: "vasundhara-infotech",
     company: "Vasundhara Infotech",
     role: "Web Developer",
-    duration: "1 Year 2 Months",
+    duration: "12 Sep 2022 – 11 Oct 2023",
     location: "Surat, India",
     badge: "Foundation",
     bullets: [
