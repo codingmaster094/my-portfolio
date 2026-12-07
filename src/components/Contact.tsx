@@ -6,9 +6,7 @@ import {
   Mail,
   Phone,
   MapPin,
-  Copy,
-  Check,
-  Send,  
+  Send,
   Loader2,
   CheckCircle2,
   AlertCircle,
@@ -33,7 +31,6 @@ export default function Contact() {
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [submitting, setSubmitting] = useState(false);
   const [toast, setToast] = useState<ToastState | null>(null);
-  const [copiedField, setCopiedField] = useState<string | null>(null);
 
   const showToast = (nextToast: ToastState) => {
     setToast(nextToast);
@@ -42,25 +39,6 @@ export default function Contact() {
         current?.message === nextToast.message ? null : current
       );
     }, 5500);
-  };
-
-  const handleCopy = async (label: string, value: string) => {
-    try {
-      await navigator.clipboard.writeText(value);
-      setCopiedField(label);
-      showToast({
-        type: "success",
-        message: `${label} copied to clipboard.`,
-      });
-      setTimeout(() => {
-        setCopiedField((curr) => (curr === label ? null : curr));
-      }, 2000);
-    } catch {
-      showToast({
-        type: "error",
-        message: `Could not copy ${label.toLowerCase()}. Please select and copy manually.`,
-      });
-    }
   };
 
   const validateClient = (): boolean => {
@@ -196,61 +174,39 @@ export default function Contact() {
           >
             {contactItems.map((item) => {
               const Icon = item.icon;
-              const isCopied = copiedField === item.label;
               const isEmerald = item.accent === "emerald";
 
               return (
                 <div
                   key={item.label}
-                  className="glass-card glass-card-hover flex items-center justify-between gap-4 rounded-2xl p-5"
+                  className="glass-card glass-card-hover flex items-center gap-4 rounded-2xl p-5"
                 >
-                  <div className="flex min-w-0 items-center gap-4">
-                    <div
-                      className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border ${
-                        isEmerald
-                          ? "border-[#10B981]/25 bg-[#10B981]/10 text-[#10B981]"
-                          : "border-[#6366F1]/25 bg-[#6366F1]/10 text-[#6366F1]"
-                      }`}
-                    >
-                      <Icon className="h-5 w-5" />
-                    </div>
-                    <div className="min-w-0">
-                      <p className="font-mono text-[11px] uppercase tracking-wider text-[#A1A1AA]">
-                        {item.label}
-                      </p>
-                      {item.href ? (
-                        <a
-                          href={item.href}
-                          className="mt-0.5 block truncate font-medium text-[#FAFAFA] transition-colors hover:text-[#6366F1]"
-                        >
-                          {item.value}
-                        </a>
-                      ) : (
-                        <p className="mt-0.5 truncate font-medium text-[#FAFAFA]">
-                          {item.value}
-                        </p>
-                      )}
-                    </div>
-                  </div>
-
-                  <button
-                    type="button"
-                    onClick={() => void handleCopy(item.label, item.value)}
-                    aria-label={`Copy ${item.label}`}
-                    className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-lg border border-white/10 bg-[#09090B]/80 px-3 font-mono text-xs text-[#A1A1AA] transition-colors hover:border-white/25 hover:text-[#FAFAFA]"
+                  <div
+                    className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border ${
+                      isEmerald
+                        ? "border-[#10B981]/25 bg-[#10B981]/10 text-[#10B981]"
+                        : "border-[#6366F1]/25 bg-[#6366F1]/10 text-[#6366F1]"
+                    }`}
                   >
-                    {isCopied ? (
-                      <>
-                        <Check className="h-3.5 w-3.5 text-[#10B981]" />
-                        <span className="text-[#10B981]">Copied</span>
-                      </>
+                    <Icon className="h-5 w-5" />
+                  </div>
+                  <div className="min-w-0">
+                    <p className="font-mono text-[11px] uppercase tracking-wider text-[#A1A1AA]">
+                      {item.label}
+                    </p>
+                    {item.href ? (
+                      <a
+                        href={item.href}
+                        className="mt-0.5 block break-words font-medium text-[#FAFAFA] transition-colors hover:text-[#6366F1]"
+                      >
+                        {item.value}
+                      </a>
                     ) : (
-                      <>
-                        <Copy className="h-3.5 w-3.5" />
-                        <span>Copy</span>
-                      </>
+                      <p className="mt-0.5 break-words font-medium text-[#FAFAFA]">
+                        {item.value}
+                      </p>
                     )}
-                  </button>
+                  </div>
                 </div>
               );
             })}
