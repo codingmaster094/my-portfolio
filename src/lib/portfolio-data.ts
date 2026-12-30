@@ -435,6 +435,54 @@ export const PROJECTS_DATA: PortfolioProject[] = [
       { label: "Catalog", value: "Multi-Brand + Sizing" },
     ],
   },
+  {
+    id: "snowo-distillers-shopify",
+    slug: "snowo-distillers-shopify",
+    title: "SNOWO Distillers — Premium German Craft Gin Shopify Store",
+    subtitle: "Luxury Spirits E-Commerce, Age-Gate & Tasting Booking Experience",
+    role: "Shopify Developer",
+    category: "shopify",
+    liveUrl: "https://snowo-distillers.com/",
+    image: "/images/projects/snowo-distillers.png",
+    techStack: [
+      "Shopify",
+      "Liquid",
+      "HTML5",
+      "CSS3",
+      "JavaScript",
+      "Metafields",
+      "Multi-Currency (EUR)",
+      "Responsive UI",
+    ],
+    summary:
+      "Built and customized a luxury Shopify e-commerce storefront for SNOWO Distillers, a German craft gin distillery, featuring an 18+ age-gate, featured spirits sliders, tasting event bookings, and B2B private label flows.",
+    highlights: [
+      {
+        label: "Luxury Brand & Age-Gate UX",
+        detail:
+          "Implemented a custom 18+ age-verification modal and a dark forest-green & copper aesthetic tailored to premium small-batch spirits.",
+      },
+      {
+        label: "Spirits Catalog & Tasting Bookings",
+        detail:
+          "Configured interactive product sliders for signature gins, limited editions, and bookable SNOWO Tasting event tickets with per-liter pricing.",
+      },
+      {
+        label: "Trust Signals & German Compliance",
+        detail:
+          "Integrated award badges, press logos, Google Reviews carousel, multi-payment badges, and German legal/compliance footer pages.",
+      },
+      {
+        label: "B2B & Multi-Region Storefront",
+        detail:
+          "Added dedicated Private Label / B2B inquiry journeys, country/currency selector (EUR), and free-shipping threshold announcements.",
+      },
+    ],
+    metrics: [
+      { label: "Platform", value: "Shopify Storefront" },
+      { label: "Region", value: "Germany & EU (EUR)" },
+    ],
+  },
 ];
 
 export const SKILLS_DATA: SkillsApiResponse = {
