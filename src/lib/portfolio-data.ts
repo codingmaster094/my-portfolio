@@ -483,6 +483,54 @@ export const PROJECTS_DATA: PortfolioProject[] = [
       { label: "Region", value: "Germany & EU (EUR)" },
     ],
   },
+  {
+    id: "svarna-jewellery",
+    slug: "svarna-jewellery",
+    title: "Svarna Jewellery — Luxury Diamond E-Commerce Store",
+    subtitle: "Next.js App Router Luxury Jewellery & Bridal Storefront",
+    role: "Full Stack Next.js Developer",
+    category: "fullstack",
+    liveUrl: "https://svarna-jewellery-premium.vercel.app/",
+    image: "/images/projects/svarna-jewellery.png",
+    techStack: [
+      "Next.js",
+      "React.js",
+      "TypeScript",
+      "Tailwind CSS",
+      "App Router",
+      "Next/Image",
+      "REST API",
+      "Responsive UI",
+    ],
+    summary:
+      "Built a luxury e-commerce storefront for Svarna Jewellery using Next.js App Router, featuring curated bridal & festive chapters, interactive metal-finish swatches, live deal countdowns, wishlist, and shopping bag flows.",
+    highlights: [
+      {
+        label: "Next.js App Router & Responsive UI",
+        detail:
+          "Architected with Next.js App Router, RSC prefetching, optimized next/image assets, and adaptive mobile-to-desktop navigation.",
+      },
+      {
+        label: "Interactive Merchandising & Swatches",
+        detail:
+          "Implemented category-tabbed product showcases, INR pricing with discount badges, ratings, and live Gold/Rose Gold/Silver finish swatches.",
+      },
+      {
+        label: "Curated Chapters & Deal Countdown",
+        detail:
+          "Designed editorial Bridal & Festive jewellery chapters, a 24-hour Deal of the Day countdown timer, and Svarna Reels & Lookbook sections.",
+      },
+      {
+        label: "Auth, Wishlist & Shopping Bag",
+        detail:
+          "Integrated user authentication (/api/auth/me), wishlist management, persistent shopping bag drawer, and concierge support flows.",
+      },
+    ],
+    metrics: [
+      { label: "Framework", value: "Next.js App Router" },
+      { label: "Hosting", value: "Vercel" },
+    ],
+  },
 ];
 
 export const SKILLS_DATA: SkillsApiResponse = {
